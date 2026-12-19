@@ -35,6 +35,7 @@ print("[1] Jumlah Pesreta Berdasrkan kelompok jenis olahraga, Usia dan gender")
 tabel_demografi = pd.crosstab([df_clean['Rentang_Usia'], df_clean['Gender']], df_clean['Workout_Type'])
 
 print("[2] Rata rata jam pengunaan fasilitas perminggu")
-rata_jam = df_clean.groupby(['Workout_type'])
-
+# mengelompokan data workout type serta data expereince yang di ubah menjadi Level_pengalaman serta menghitung rata ratanya dalam matematis numeric python 
+rata_jam = df_clean.groupby(['Workout_type','Level_Pengalaman'])['Total_Jam_Mingguan'].mean().unstack()
+print(rata_jam.round(2))
 
